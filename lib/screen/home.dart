@@ -5,65 +5,82 @@ class Home extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+    return Center(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // รูปที่ 1 + ข้อความ
-          Column(
-            children: [
-              Image.asset(
-                "assets/images/1.png",
-                width: 200,
-                height: 200,
+          TextButton(
+            onPressed: () {
+              print("TextButton Click");
+            },
+            style: TextButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: Colors.black,
+            ),
+            child: const Text.rich(
+              TextSpan(
+                text: '',
+                children: [
+                  TextSpan(
+                    text: 'Click',
+                    style: TextStyle(
+                      fontSize: 25,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.red,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 15),
-              const Text(
-                "ไข่กะทะ",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-            ],
+            ),
           ),
 
-          const SizedBox(height: 15), // ระยะห่างระหว่างภาพ
+          const SizedBox(height: 10),
 
-          // รูปที่ 2 + ข้อความ
-          Column(
-            children: [
-              Image.asset(
-                "assets/images/6.png",
-                width: 200,
-                height: 200,
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                "พิซซ่า",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-            ],
+          FilledButton(
+            onPressed: () {
+              print("FilledButton Click");
+            },
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.green,
+              foregroundColor: Colors.white,
+            ),
+            child: const Text(
+              "Click",
+              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+            ),
           ),
 
-          const SizedBox(height: 15), // ระยะห่างระหว่างภาพ
+          const SizedBox(height: 10),
 
-          // รูปที่ 3 + ข้อความ
-          Column(
-            children: [
-              Image.asset(
-                "assets/images/7.png",
-                width: 200,
-                height: 200,
-              ),
-              const SizedBox(height: 15),
-              const Text(
-                "ก๋วยเตี๋ยว",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-            ],
+          OutlinedButton(
+            onPressed: () {
+              print("OutlinedButton Click");
+            },
+            style: OutlinedButton.styleFrom(
+              backgroundColor: Colors.yellow,
+              foregroundColor: const Color.fromARGB(51, 255, 255, 255),
+              side: const BorderSide(color: Color.fromARGB(255, 255, 255, 255)),
+            ),
+            child: const Text(
+              "Click",
+              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+            ),
+          ),
+
+          const SizedBox(height: 10),
+
+          ElevatedButton(
+            onPressed: () {
+              print("ElevatedButton Click");
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.blue,
+              foregroundColor: const Color.fromARGB(50, 255, 255, 255),
+            ),
+            child: const Text(
+              "Click",
+              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),
